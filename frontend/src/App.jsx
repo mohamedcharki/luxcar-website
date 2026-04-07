@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import Navigation from './components/Navigation';
 import HeroSection from './components/HeroSection';
 import FleetSection from './components/FleetSection';
@@ -134,7 +135,7 @@ function AppContent() {
 
   // 6. Default: Home Page
   return (
-    <div className="bg-gray-900 text-white min-h-screen overflow-x-hidden">
+    <div className="bg-white dark:bg-gray-900 text-gray-900 dark:text-white min-h-screen transition-colors duration-300 overflow-x-hidden">
       <Navigation onReserve={() => handleReserveClick('')} onNavigate={handleNavigate} />
       
       <main>
@@ -164,9 +165,11 @@ function AppContent() {
 
 function App() {
   return (
-    <AuthProvider>
-      <AppContent />
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <AppContent />
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 

@@ -41,8 +41,8 @@ function RegisterPage({ onNavigate }) {
         {/* Logo */}
         <div className="text-center mb-8">
           <button onClick={() => onNavigate('home')} className="inline-flex items-center gap-2">
-            <Car size={32} className="text-red-500" />
-            <span className="text-3xl font-bold font-playfair text-white">LUX<span className="text-red-500">CAR</span></span>
+            <img src="/logo-nobg.png" alt="Enjoy Rent Car Logo" className="h-[40px] w-auto object-contain" />
+            <span className="text-3xl font-bold font-playfair text-white">Enjoy <span className="text-red-500">Rent Car</span></span>
           </button>
           <p className="text-gray-400 mt-2">Créez votre compte client</p>
         </div>
